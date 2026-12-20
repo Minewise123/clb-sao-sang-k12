@@ -404,9 +404,9 @@
           </div>
           <div class="form-tier-preview" id="tier-preview"></div>
         </div>
-        <div class="form-field" id="voucher-field" style="background:#fff6dc;border:2px dashed #ffc21a;border-radius:16px;padding:14px 16px;">
+        <div class="form-field" id="voucher-field" style="display:none;background:#fff6dc;border:2px dashed #ffc21a;border-radius:16px;padding:14px 16px;">
           <label class="form-label" for="voucher">🎁 Nhà mình có voucher 300.000đ của CLB Sao Sáng không?</label>
-          <input class="form-input" type="text" id="voucher" name="voucher" placeholder="Ghi tên bé trên voucher, ví dụ: Ngọc Anh">
+          <input class="form-input" type="text" id="voucher" placeholder="Ghi tên bé trên voucher, ví dụ: Ngọc Anh">
           <div style="font-size:14px;margin-top:6px;opacity:.8;">Voucher (tự dùng hoặc được tặng) trừ thẳng 300.000đ vào học phí ưu đãi của nhà mình, có hiệu lực khi đăng ký và chuyển khoản đến hết ngày 15/12/2026. Mỗi voucher dùng cho một bạn nhỏ.</div>
           <div class="form-tier-preview" id="voucher-preview"></div>
         </div>
@@ -535,7 +535,7 @@
   var VOUCHER = 300000;
   var voucherEnd = new Date('2026-12-16T00:00:00+07:00');
   function money(n){ return n.toLocaleString('vi-VN').replace(/,/g, '.') + 'đ'; }
-  function voucherName(){ var el = document.getElementById('voucher'); return el ? (el.value || '').trim() : ''; }
+  function voucherName(){ return ''; } /* Ưu đãi voucher 300k đã kết thúc 15/12/2026 */
 
   function computeTier(){
     var checked = document.querySelector('input[name="daThamGia"]:checked');
@@ -606,7 +606,7 @@
   form.addEventListener('submit', function(ev){
     formSubmitted = true; /* phieu van gui ve Google Sheet qua hidden_iframe */
     var tier = computeTier();
-    var v = (voucherInput.value || '').trim();
+    var v = '';
     hiddenTier.value = (tier ? (tier.label + ' — ' + money(tier.base)) : '') + (tier && tier.voucherOk ? ' — VOUCHER 300k (bé ' + v + ') — CẦN CHUYỂN ' + tier.amount : (v ? ' — voucher bé ' + v + ' (hết hạn, không trừ)' : ''));
     if (v) {
       var gc = document.getElementById('ghiChu');
@@ -625,7 +625,6 @@
       'SĐT/Zalo: ' + val('sdt'),
       'Email: ' + val('email'),
       'Đã học CLB Sao Sáng: ' + (chk ? (chk.value === 'roi' ? 'Rồi (học viên cũ)' : 'Chưa (thành viên mới)') : ''),
-      'Voucher: ' + (v ? ('bé ' + v + (tier && tier.voucherOk ? ' (trừ 300.000đ)' : ' (hết hạn)')) : 'Không'),
       'Số tiền chuyển khoản: ' + (tier ? tier.amount : ''),
       'Mong muốn: ' + val('mongMuon'),
       'Ghi chú: ' + val('ghiChu').replace(/^\[VOUCHER 300k - bé [^\]]*\]\s*/, ''),
